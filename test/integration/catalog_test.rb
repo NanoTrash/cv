@@ -9,6 +9,8 @@ class CatalogTest < ActionDispatch::IntegrationTest
     assert_select "h1", /Нужная команда/
     assert_select "a[href='https://nmap.org/book/man.html']"
     assert_select ".brand-logo"
+    assert_select "a[href='#{theme_path("everyday")}']"
+    assert_select "a[href='#{commands_path(complexity: "complex")}']"
     assert_select "link[rel='icon'][href*='apt0-logo']"
   end
 

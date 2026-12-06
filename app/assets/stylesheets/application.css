@@ -102,6 +102,12 @@ form.button_to { display: inline-flex; margin: 0; }
 .text-link.subtle { color: var(--muted); font-weight: 500; }
 .text-button { padding: 0; border: 0; background: none; color: var(--accent); font-size: 12px; font-weight: 600; }
 
+.audience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.audience-card { display: flex; flex-direction: column; gap: 7px; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.audience-card:hover { border-color: var(--border-strong); color: var(--text); }
+.audience-card .eyebrow { margin: 0; }
+.audience-card strong { font-size: 18px; }
+.audience-card > span:last-child { color: var(--muted); font-size: 13px; }
 .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .theme-card { display: flex; flex-direction: column; min-height: 145px; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
 .theme-card:hover { border-color: var(--border-strong); color: var(--text); }
@@ -223,7 +229,7 @@ code, .command-textarea { font-family: "SFMono-Regular", Consolas, "Liberation M
   .hero-stats { flex-wrap: wrap; gap: 12px 20px; }
   .section { margin-top: 40px; }
   .page-header { align-items: start; flex-direction: column; gap: 16px; padding-top: 34px; }
-  .theme-grid, .tool-grid, .command-grid, .relation-list, .command-aside { grid-template-columns: 1fr; }
+  .theme-grid, .tool-grid, .command-grid, .relation-list, .command-aside, .audience-grid { grid-template-columns: 1fr; }
   .theme-card { min-height: 125px; }
   .command-card-header { flex-direction: column; }
   .command-card-header > div:last-child { align-self: flex-start; }

@@ -12,6 +12,14 @@
     <span><strong><%= @tools.size %></strong> инструментов</span>
     <span><strong><%= @relations_count %></strong> связей</span>
   </div>
+  <div class="audience-grid">
+    <%= link_to theme_path("everyday"), class: "audience-card" do %>
+      <span class="eyebrow">ДЛЯ НАЧИНАЮЩИХ</span><strong>Базовому пользователю</strong><span>Файлы, каталоги, система, сеть, резервное копирование и простые данные.</span>
+    <% end %>
+    <%= link_to commands_path(complexity: "complex"), class: "audience-card" do %>
+      <span class="eyebrow">ДЛЯ СПЕЦИАЛИСТОВ</span><strong>Экспертному аналитику</strong><span>DFIR, AppSec, Active Directory, сложные цепочки и доказательства.</span>
+    <% end %>
+  </div>
 </section>
 
 <section class="section">
