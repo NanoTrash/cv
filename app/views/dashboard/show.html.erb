@@ -1,0 +1,43 @@
+<% content_for :title, "Commands Vault — рабочая база команд" %>
+<section class="hero">
+  <div class="eyebrow">ЕДИНАЯ БАЗА ЗНАНИЙ</div>
+  <h1>Нужная команда.<br>Правильный следующий шаг.</h1>
+  <p>Команды из официальной документации, тематические подборки и последовательности действий — в одном спокойном интерфейсе.</p>
+  <%= form_with url: commands_path, method: :get, class: "hero-search" do |form| %>
+    <%= form.search_field :q, placeholder: "Инструмент, задача или синтаксис", aria: { label: "Поиск по командам" } %>
+    <%= form.submit "Найти", class: "button button-primary" %>
+  <% end %>
+  <div class="hero-stats">
+    <span><strong><%= @commands_count %></strong> команд</span>
+    <span><strong><%= @tools.size %></strong> инструментов</span>
+    <span><strong><%= @relations_count %></strong> связей</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div><div class="eyebrow">ПО ЗАДАЧАМ</div><h2>Тематика работ</h2></div>
+  </div>
+  <div class="theme-grid">
+    <% @themes.each do |theme| %>
+      <%= link_to theme_path(theme), class: "theme-card" do %>
+        <strong><%= theme.name %></strong>
+        <span><%= theme.description %></span>
+        <small><%= theme.commands.size %> команд</small>
+      <% end %>
+    <% end %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div><div class="eyebrow">БИБЛИОТЕКА</div><h2>Инструменты</h2></div>
+    <%= link_to "Все инструменты", tools_path, class: "text-link" %>
+  </div>
+  <div class="tool-grid"><%= render partial: "tools/tool_card", collection: @tools.first(12), as: :tool %></div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><div><div class="eyebrow">БЫСТРЫЙ ДОСТУП</div><h2>Недавно добавленные</h2></div></div>
+  <div class="command-grid"><%= render partial: "commands/command_card", collection: @recent_commands, as: :command %></div>
+</section>

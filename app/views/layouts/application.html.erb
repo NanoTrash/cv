@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <title><%= content_for(:title) || "Commands Vault" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f6f7f9">
+    <meta name="description" content="Рабочая база команд и последовательностей действий для инженеров и аналитиков">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Commands Vault">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержимому</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <%= link_to root_path, class: "brand" do %>
+          <span class="brand-mark">CV</span>
+          <span><strong>Commands Vault</strong><small>рабочая база команд</small></span>
+        <% end %>
+        <nav class="main-nav" aria-label="Основная навигация">
+          <%= link_to "Каталог", commands_path, class: ("active" if current_page?(commands_path)) %>
+          <%= link_to "Инструменты", tools_path, class: ("active" if current_page?(tools_path)) %>
+          <%= link_to saved_commands_path, class: ("active" if current_page?(saved_commands_path)) do %>
+            Сохранённое <span class="nav-count" id="saved-count"><%= saved_command_ids.size %></span>
+          <% end %>
+          <%= link_to workflow_path, class: "workflow-link #{"active" if current_page?(workflow_path)}" do %>
+            План действий <span class="nav-count"><%= current_workflow.steps.count %></span>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" id="main">
+      <% if notice.present? %><div class="flash flash-notice"><%= notice %></div><% end %>
+      <% if alert.present? %><div class="flash flash-alert"><%= alert %></div><% end %>
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Commands Vault · MVP</span>
+        <span>Команды основаны на официальной документации. Применяйте их только в авторизованной среде.</span>
+      </div>
+    </footer>
+  </body>
+</html>

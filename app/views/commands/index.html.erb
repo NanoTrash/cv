@@ -1,0 +1,36 @@
+<% content_for :title, "Каталог команд — Commands Vault" %>
+<div class="page-header">
+  <div><div class="eyebrow">ПОИСК ПО БАЗЕ</div><h1>Каталог команд</h1><p>Ищите по названию, описанию, инструменту или синтаксису.</p></div>
+</div>
+
+<%= form_with url: commands_path, method: :get, class: "filter-panel", data: { controller: "search", turbo_frame: "commands-results" } do |form| %>
+  <div class="filter-search">
+    <%= form.label :q, "Поиск" %>
+    <%= form.search_field :q, value: @query, placeholder: "Например: smb shares или docker logs", data: { search_target: "input", action: "input->search#queue" } %>
+  </div>
+  <div>
+    <%= form.label :tool, "Инструмент" %>
+    <%= form.select :tool, options_for_select([["Все инструменты", ""]] + @tools.map { |tool| [tool.name, tool.slug] }, params[:tool]), {}, { data: { action: "change->search#submit" } } %>
+  </div>
+  <div>
+    <%= form.label :theme, "Тема" %>
+    <%= form.select :theme, options_for_select([["Все темы", ""]] + @themes.map { |theme| [theme.name, theme.id] }, params[:theme]), {}, { data: { action: "change->search#submit" } } %>
+  </div>
+  <div>
+    <%= form.label :category, "Категория" %>
+    <%= form.select :category, options_for_select([["Все категории", ""]] + @categories, params[:category]), {}, { data: { action: "change->search#submit" } } %>
+  </div>
+  <div class="filter-buttons">
+    <%= form.submit "Показать", class: "button button-primary" %>
+    <%= link_to "Сбросить", commands_path, class: "button button-quiet" %>
+  </div>
+<% end %>
+
+<%= turbo_frame_tag "commands-results" do %>
+  <div class="results-meta"><strong><%= @commands_count %></strong> результатов<% if @commands_count == 100 %> · показаны первые 100<% end %></div>
+  <% if @commands.any? %>
+    <div class="command-grid"><%= render partial: "commands/command_card", collection: @commands, as: :command %></div>
+  <% else %>
+    <div class="empty-state"><h2>Ничего не найдено</h2><p>Измените запрос или сбросьте фильтры.</p><%= link_to "Сбросить фильтры", commands_path, class: "button button-secondary" %></div>
+  <% end %>
+<% end %>

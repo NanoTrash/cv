@@ -1,0 +1,5 @@
+<% content_for :title, "#{@theme.name} — Commands Vault" %>
+<div class="breadcrumbs"><%= link_to "Главная", root_path %><span>/</span><span>Темы работ</span></div>
+<div class="page-header"><div><div class="eyebrow">ТЕМАТИЧЕСКАЯ ПОДБОРКА</div><h1><%= @theme.name %></h1><p><%= @theme.description %></p></div></div>
+<div class="results-meta"><strong><%= @commands.size %></strong> команд в подборке</div>
+<div class="command-grid"><%= render partial: "commands/command_card", collection: @commands, as: :command %></div>

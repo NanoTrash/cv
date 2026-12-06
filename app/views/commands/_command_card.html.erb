@@ -1,0 +1,19 @@
+<article class="command-card">
+  <div class="command-card-header">
+    <div>
+      <div class="card-topline">
+        <%= link_to command.tool.name, tool_path(command.tool), class: "tool-label" %>
+        <%= link_to command.theme.name, theme_path(command.theme), class: "badge badge-muted" %>
+      </div>
+      <h3><%= link_to command.title, command_path(command) %></h3>
+    </div>
+    <%= render "commands/save_button", command: command %>
+  </div>
+  <p class="command-description"><%= command.description %></p>
+  <pre class="code-preview"><code><%= command.body %></code></pre>
+  <div class="card-footer command-actions">
+    <%= link_to "Настроить и скопировать", command_path(command), class: "text-link" %>
+    <%= button_to "В план", add_to_workflow_command_path(command), class: "button button-quiet button-small" %>
+    <%= link_to "Источник", safe_external_url(command.source_url), class: "text-link subtle", target: "_blank", rel: "noopener noreferrer" %>
+  </div>
+</article>

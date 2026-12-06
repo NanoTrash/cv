@@ -1,0 +1,7 @@
+<div id="save_command_<%= command.id %>">
+  <% if saved_command_ids.include?(command.id) %>
+    <%= button_to "Сохранено", unsave_command_path(command), method: :delete, class: "button button-secondary button-small is-saved", form: { data: { turbo_stream: true } } %>
+  <% else %>
+    <%= button_to "Сохранить", save_command_path(command), class: "button button-secondary button-small", form: { data: { turbo_stream: true } } %>
+  <% end %>
+</div>

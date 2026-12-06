@@ -1,0 +1,9 @@
+<% content_for :title, "Инструменты — Commands Vault" %>
+<div class="page-header"><div><div class="eyebrow">БИБЛИОТЕКА</div><h1>Инструменты</h1><p>Официальная документация и практические команды для каждого инструмента.</p></div></div>
+<div class="chip-row">
+  <%= link_to "Все", tools_path, class: "chip #{"active" if params[:category].blank?}" %>
+  <% @categories.each do |category| %>
+    <%= link_to category, tools_path(category: category), class: "chip #{"active" if params[:category] == category}" %>
+  <% end %>
+</div>
+<div class="tool-grid"><%= render partial: "tools/tool_card", collection: @tools, as: :tool %></div>

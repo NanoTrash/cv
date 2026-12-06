@@ -1,0 +1,42 @@
+<% content_for :title, "План действий — Commands Vault" %>
+<div class="page-header workflow-header">
+  <div><div class="eyebrow">РАБОЧАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ</div><h1>План действий</h1><p>Меняйте команды, добавляйте заметки и выстраивайте порядок анализа.</p></div>
+  <%= link_to "Экспорт Markdown", export_workflow_path, class: "button button-secondary", target: "_blank" %>
+</div>
+
+<%= form_with model: current_workflow, url: workflow_path, method: :patch, class: "workflow-title-form" do |form| %>
+  <%= form.label :title, "Название плана" %>
+  <%= form.text_field :title, maxlength: 120, required: true %>
+  <%= form.submit "Сохранить название", class: "button button-secondary" %>
+<% end %>
+
+<% if @steps.any? %>
+  <div class="workflow-list">
+    <% @steps.each do |step| %>
+      <article class="workflow-step" id="step_<%= step.id %>">
+        <div class="step-header">
+          <div class="step-title"><span class="step-number"><%= step.position %></span><div><span class="tool-label"><%= step.command.tool.name %></span><h2><%= link_to step.command.title, command_path(step.command) %></h2></div></div>
+          <div class="step-controls">
+            <%= button_to "Выше", move_up_workflow_step_path(step), method: :patch, class: "button button-quiet button-small", disabled: step.position == 1 %>
+            <%= button_to "Ниже", move_down_workflow_step_path(step), method: :patch, class: "button button-quiet button-small", disabled: step.position == @steps.size %>
+            <%= button_to "Удалить", workflow_step_path(step), method: :delete, class: "button button-danger button-small", form: { data: { turbo_confirm: "Удалить этот шаг?" } } %>
+          </div>
+        </div>
+        <%= form_with model: step, class: "step-editor", data: { controller: "clipboard" } do |form| %>
+          <div>
+            <div class="field-label-row"><%= form.label :custom_command, "Команда" %><button type="button" class="text-button" data-action="clipboard#copy" data-clipboard-target="button">Скопировать</button></div>
+            <%= form.text_area :custom_command, rows: 3, required: true, class: "command-textarea", data: { clipboard_target: "source" } %>
+          </div>
+          <div><%= form.label :notes, "Заметка к шагу" %><%= form.text_area :notes, rows: 2, placeholder: "Результат, наблюдения, условия перехода…" %></div>
+          <div><%= form.submit "Сохранить шаг", class: "button button-secondary" %></div>
+        <% end %>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state"><h2>План пока пуст</h2><p>Добавляйте команды из каталога. Связи между инструментами помогут выбрать следующий шаг.</p><%= link_to "Выбрать команды", commands_path, class: "button button-primary" %></div>
+<% end %>
+
+<% if @recommended_commands.any? %>
+  <section class="section"><div class="section-heading"><div><div class="eyebrow">ПО СВЯЗЯМ ИНСТРУМЕНТОВ</div><h2>Рекомендуемый следующий шаг</h2></div></div><div class="command-grid"><%= render partial: "commands/command_card", collection: @recommended_commands, as: :command %></div></section>
+<% end %>

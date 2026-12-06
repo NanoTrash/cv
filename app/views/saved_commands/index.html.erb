@@ -1,0 +1,7 @@
+<% content_for :title, "Сохранённое — Commands Vault" %>
+<div class="page-header"><div><div class="eyebrow">ЛИЧНАЯ ПОДБОРКА</div><h1>Сохранённые команды</h1><p>Записи привязаны к текущей браузерной сессии.</p></div></div>
+<% if @saved_commands.any? %>
+  <div class="command-grid"><%= render partial: "commands/command_card", collection: @saved_commands.map(&:command), as: :command %></div>
+<% else %>
+  <div class="empty-state"><h2>Пока пусто</h2><p>Сохраняйте команды из каталога, чтобы вернуться к ним позже.</p><%= link_to "Открыть каталог", commands_path, class: "button button-primary" %></div>
+<% end %>

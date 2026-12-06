@@ -1,0 +1,38 @@
+require "test_helper"
+
+class CatalogTest < ActionDispatch::IntegrationTest
+  setup { create_test_catalog }
+
+  test "dashboard and official sources are visible" do
+    get root_url
+    assert_response :success
+    assert_select "h1", /Нужная команда/
+    assert_select "a[href='https://nmap.org/book/man.html']"
+  end
+
+  test "search filters results by all terms" do
+    get commands_url(q: "nmap базовое")
+    assert_response :success
+    assert_select ".command-card", 1
+    assert_select ".command-card h3", /Базовое сканирование/
+  end
+
+  test "search safely handles SQL wildcard and quote input" do
+    get commands_url(q: "%' OR 1=1 --")
+    assert_response :success
+    assert_select ".command-card", 0
+  end
+
+  test "command page contains interactive builder" do
+    get command_url(@nmap_command)
+    assert_response :success
+    assert_select "[data-controller~='command-builder']"
+    assert_select "[data-variable-name='target']"
+  end
+
+  test "tool page displays workflow relation" do
+    get tool_url(@nmap)
+    assert_response :success
+    assert_select ".relation-item", /Nmap →/
+  end
+end

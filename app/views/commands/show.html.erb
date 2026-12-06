@@ -1,0 +1,62 @@
+<% content_for :title, "#{@command.title} — Commands Vault" %>
+<div class="breadcrumbs"><%= link_to "Каталог", commands_path %><span>/</span><%= link_to @command.tool.name, tool_path(@command.tool) %><span>/</span><span>Команда</span></div>
+<div class="page-header command-page-header">
+  <div>
+    <div class="card-topline"><span class="tool-label"><%= @command.tool.name %></span><%= link_to @command.theme.name, theme_path(@command.theme), class: "badge badge-muted" %></div>
+    <h1><%= @command.title %></h1>
+    <p><%= @command.description %></p>
+  </div>
+  <%= render "commands/save_button", command: @command %>
+</div>
+
+<div class="command-layout">
+  <div class="command-main">
+    <section class="builder" data-controller="command-builder clipboard" data-command-builder-template-value="<%= @command.body %>">
+      <div class="builder-heading"><div><div class="eyebrow">КОНСТРУКТОР</div><h2>Подготовить команду</h2></div><span class="badge <%= risk_class(@command.risk_level) %>"><%= risk_label(@command.risk_level) %></span></div>
+      <% if @command.variables.any? %>
+        <div class="builder-fields">
+          <% @command.variables.each do |variable| %>
+            <label class="builder-field">
+              <span>{{ <%= variable %> }}</span>
+              <input type="text" autocomplete="off" placeholder="Введите значение" data-command-builder-target="variable" data-variable-name="<%= variable %>" data-action="input->command-builder#render">
+            </label>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="muted">Команда готова к использованию без дополнительных параметров.</p>
+      <% end %>
+      <pre class="command-output"><code data-command-builder-target="output" data-clipboard-target="source"><%= @command.body %></code></pre>
+      <div class="builder-actions">
+        <button type="button" class="button button-primary" data-action="clipboard#copy" data-clipboard-target="button">Скопировать команду</button>
+        <%= button_to "Добавить в план", add_to_workflow_command_path(@command), class: "button button-secondary" %>
+      </div>
+    </section>
+
+    <% if @command.context.present? %>
+      <section class="content-section"><h2>Когда использовать</h2><p><%= @command.context %></p></section>
+    <% end %>
+    <section class="content-section"><h2>Первоисточник</h2><p>Синтаксис основан на официальной документации разработчика.</p><%= link_to safe_external_url(@command.source_url), safe_external_url(@command.source_url), class: "source-link", target: "_blank", rel: "noopener noreferrer" %></section>
+  </div>
+
+  <aside class="command-aside">
+    <div class="aside-card">
+      <h2>Сведения</h2>
+      <dl class="details-list">
+        <div><dt>Инструмент</dt><dd><%= link_to @command.tool.name, tool_path(@command.tool) %></dd></div>
+        <div><dt>Тема</dt><dd><%= link_to @command.theme.name, theme_path(@command.theme) %></dd></div>
+        <div><dt>Привилегии</dt><dd><%= privilege_label(@command.privilege) %></dd></div>
+        <div><dt>Режим</dt><dd><%= risk_label(@command.risk_level) %></dd></div>
+      </dl>
+    </div>
+    <% if @outgoing_relations.any? %>
+      <div class="aside-card"><h2>Следующий шаг</h2><% @outgoing_relations.each do |relation| %><div class="aside-relation"><strong><%= link_to relation.to_tool.name, tool_path(relation.to_tool) %></strong><p><%= relation.description %></p></div><% end %></div>
+    <% end %>
+    <% if @incoming_relations.any? %>
+      <div class="aside-card"><h2>Предыдущий шаг</h2><% @incoming_relations.each do |relation| %><div class="aside-relation"><strong><%= link_to relation.from_tool.name, tool_path(relation.from_tool) %></strong><p><%= relation.description %></p></div><% end %></div>
+    <% end %>
+  </aside>
+</div>
+
+<% if @other_commands.any? %>
+  <section class="section"><div class="section-heading"><h2>Другие команды <%= @command.tool.name %></h2></div><div class="command-grid"><%= render partial: "commands/command_card", collection: @other_commands, as: :command %></div></section>
+<% end %>

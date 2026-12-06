@@ -1,0 +1,23 @@
+<% content_for :title, "#{@tool.name} — Commands Vault" %>
+<div class="breadcrumbs"><%= link_to "Инструменты", tools_path %><span>/</span><span><%= @tool.name %></span></div>
+<div class="page-header tool-header">
+  <div><div class="eyebrow"><%= @tool.category %></div><h1><%= @tool.name %></h1><p><%= @tool.description %></p></div>
+  <%= link_to "Официальная документация", safe_external_url(@tool.documentation_url), class: "button button-secondary", target: "_blank", rel: "noopener noreferrer" %>
+</div>
+
+<% if @outgoing_relations.any? || @incoming_relations.any? %>
+  <section class="relation-panel">
+    <h2>Связи в рабочем процессе</h2>
+    <div class="relation-list">
+      <% @outgoing_relations.each do |relation| %>
+        <div class="relation-item"><span><%= @tool.name %> → <strong><%= relation.to_tool.name %></strong></span><p><%= relation.description %></p></div>
+      <% end %>
+      <% @incoming_relations.each do |relation| %>
+        <div class="relation-item"><span><strong><%= relation.from_tool.name %></strong> → <%= @tool.name %></span><p><%= relation.description %></p></div>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<div class="section-heading"><h2>Команды</h2><span class="muted"><%= @commands.size %> примеров</span></div>
+<div class="command-grid"><%= render partial: "commands/command_card", collection: @commands, as: :command %></div>
