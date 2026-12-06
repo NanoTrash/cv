@@ -33,6 +33,14 @@ class PublicAccessTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_path
   end
 
+  test "login after a rejected mutation returns to root" do
+    user = create_test_user
+    post save_command_url(@nmap_command)
+    assert_redirected_to new_session_path
+    post session_url, params: { email_address: user.email_address, password: vault_test_password }
+    assert_redirected_to root_path
+  end
+
   test "anonymous users cannot create or change plans" do
     assert_no_difference [ "Workflow.count", "WorkflowStep.count" ] do
       post add_to_workflow_command_url(@nmap_command)
