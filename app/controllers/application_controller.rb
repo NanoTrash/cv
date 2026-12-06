@@ -1,21 +1,26 @@
 class ApplicationController < ActionController::Base
+  include Authentication
   allow_browser versions: :modern
 
-  helper_method :current_workflow, :saved_command_ids, :vault_token
+  helper_method :current_user, :current_workflow, :saved_command_ids
 
   private
 
-  def vault_token
-    session[:vault_token] ||= SecureRandom.urlsafe_base64(32)
+  def current_user
+    Current.user
   end
 
   def current_workflow
-    @current_workflow ||= Workflow.find_or_create_by!(session_token: vault_token) do |workflow|
+    return unless authenticated?
+
+    @current_workflow ||= Workflow.find_or_create_by!(user: current_user) do |workflow|
       workflow.title = "Мой план"
     end
   end
 
   def saved_command_ids
-    @saved_command_ids ||= SavedCommand.where(session_token: vault_token).pluck(:command_id)
+    return [] unless authenticated?
+
+    @saved_command_ids ||= current_user.saved_commands.pluck(:command_id)
   end
 end

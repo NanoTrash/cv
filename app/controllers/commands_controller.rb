@@ -1,4 +1,5 @@
 class CommandsController < ApplicationController
+  allow_unauthenticated_access only: [ :index, :show ]
   before_action :set_command, only: [ :show, :save, :unsave, :add_to_workflow ]
 
   def index
@@ -33,12 +34,12 @@ class CommandsController < ApplicationController
   end
 
   def save
-    SavedCommand.find_or_create_by!(session_token: vault_token, command: @command)
+    current_user.saved_commands.find_or_create_by!(command: @command)
     respond_to_save("Команда сохранена")
   end
 
   def unsave
-    SavedCommand.where(session_token: vault_token, command: @command).destroy_all
+    current_user.saved_commands.where(command: @command).destroy_all
     respond_to_save("Команда удалена из сохранённого")
   end
 
@@ -59,7 +60,7 @@ class CommandsController < ApplicationController
       format.turbo_stream do
         render turbo_stream: [
           turbo_stream.replace("save_command_#{@command.id}", partial: "commands/save_button", locals: { command: @command }),
-          turbo_stream.update("saved-count", SavedCommand.where(session_token: vault_token).count.to_s)
+          turbo_stream.update("saved-count", current_user.saved_commands.count.to_s)
         ]
       end
       format.html { redirect_back fallback_location: command_path(@command), notice: notice }

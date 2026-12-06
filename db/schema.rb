@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_214017) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_214945) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -74,12 +74,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_214017) do
 
   create_table "saved_commands", force: :cascade do |t|
     t.bigint "command_id", null: false
-    t.string "session_token", null: false
+    t.string "session_token"
     t.text "note"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id"
     t.index ["command_id"], name: "index_saved_commands_on_command_id"
     t.index ["session_token", "command_id"], name: "index_saved_commands_on_session_token_and_command_id", unique: true
+    t.index ["user_id", "command_id"], name: "index_saved_commands_on_user_id_and_command_id", unique: true
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
   create_table "themes", force: :cascade do |t|
@@ -117,6 +128,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_214017) do
     t.index ["slug"], name: "index_tools_on_slug", unique: true
   end
 
+  create_table "users", force: :cascade do |t|
+    t.string "email_address", null: false
+    t.string "password_digest", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_address"], name: "index_users_on_email_address", unique: true
+  end
+
   create_table "workflow_steps", force: :cascade do |t|
     t.bigint "workflow_id", null: false
     t.bigint "command_id", null: false
@@ -131,11 +150,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_214017) do
   end
 
   create_table "workflows", force: :cascade do |t|
-    t.string "session_token", null: false
+    t.string "session_token"
     t.string "title", default: "Мой план", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id"
     t.index ["session_token"], name: "index_workflows_on_session_token", unique: true
+    t.index ["user_id"], name: "index_workflows_on_user_id", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
@@ -143,8 +164,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_214017) do
   add_foreign_key "commands", "themes"
   add_foreign_key "commands", "tools"
   add_foreign_key "saved_commands", "commands"
+  add_foreign_key "saved_commands", "users"
+  add_foreign_key "sessions", "users"
   add_foreign_key "tool_relations", "tools", column: "from_tool_id"
   add_foreign_key "tool_relations", "tools", column: "to_tool_id"
   add_foreign_key "workflow_steps", "commands"
   add_foreign_key "workflow_steps", "workflows"
+  add_foreign_key "workflows", "users"
 end

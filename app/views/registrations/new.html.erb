@@ -1,0 +1,16 @@
+<% content_for :title, "Регистрация — Commands Vault" %>
+<section class="auth-card">
+  <div class="eyebrow">ПЕРСОНАЛЬНЫЕ СОХРАНЕНИЯ И ПЛАНЫ</div>
+  <h1>Регистрация</h1>
+  <p>Для чтения, поиска и копирования команд регистрация не требуется.</p>
+  <% if @user.errors.any? %>
+    <div class="form-errors"><strong>Не удалось создать учётную запись:</strong><ul><% @user.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div>
+  <% end %>
+  <%= form_with model: @user, url: registration_path, class: "auth-form" do |form| %>
+    <div><%= form.label :email_address, "Email" %><%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", maxlength: 254 %></div>
+    <div><%= form.label :password, "Пароль" %><%= form.password_field :password, required: true, autocomplete: "new-password", minlength: 12, maxlength: 72 %><small class="field-hint">Минимум 12 символов.</small></div>
+    <div><%= form.label :password_confirmation, "Повтор пароля" %><%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", minlength: 12, maxlength: 72 %></div>
+    <%= form.submit "Создать учётную запись", class: "button button-primary" %>
+  <% end %>
+  <div class="auth-links">Уже есть учётная запись? <%= link_to "Войти", new_session_path %></div>
+</section>

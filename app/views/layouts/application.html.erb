@@ -24,11 +24,17 @@
         <nav class="main-nav" aria-label="Основная навигация">
           <%= link_to "Каталог", commands_path, class: ("active" if current_page?(commands_path)) %>
           <%= link_to "Инструменты", tools_path, class: ("active" if current_page?(tools_path)) %>
-          <%= link_to saved_commands_path, class: ("active" if current_page?(saved_commands_path)) do %>
-            Сохранённое <span class="nav-count" id="saved-count"><%= saved_command_ids.size %></span>
-          <% end %>
-          <%= link_to workflow_path, class: "workflow-link #{"active" if current_page?(workflow_path)}" do %>
-            План действий <span class="nav-count"><%= current_workflow.steps.count %></span>
+          <% if authenticated? %>
+            <%= link_to saved_commands_path, class: ("active" if current_page?(saved_commands_path)) do %>
+              Сохранённое <span class="nav-count" id="saved-count"><%= saved_command_ids.size %></span>
+            <% end %>
+            <%= link_to workflow_path, class: "workflow-link #{"active" if current_page?(workflow_path)}" do %>
+              План действий <span class="nav-count"><%= current_workflow.steps.count %></span>
+            <% end %>
+            <%= button_to "Выйти", session_path, method: :delete, class: "nav-button" %>
+          <% else %>
+            <%= link_to "Войти", new_session_path, class: ("active" if current_page?(new_session_path)) %>
+            <%= link_to "Регистрация", new_registration_path, class: "workflow-link" %>
           <% end %>
         </nav>
       </div>

@@ -1,10 +1,19 @@
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
+require_relative "test_helpers/session_test_helper"
 
 module ActiveSupport
   class TestCase
     parallelize(workers: :number_of_processors)
+
+    def vault_test_password
+      "commands-vault-test-password-2026"
+    end
+
+    def create_test_user(email: "analyst@example.com")
+      User.create!(email_address: email, password: vault_test_password, password_confirmation: vault_test_password)
+    end
 
     def create_test_catalog
       recon = Theme.create!(name: "Первичная разведка", slug: "recon", description: "Сетевая разведка", position: 1)

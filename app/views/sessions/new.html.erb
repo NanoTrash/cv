@@ -1,0 +1,12 @@
+<% content_for :title, "Вход — Commands Vault" %>
+<section class="auth-card">
+  <div class="eyebrow">ЛИЧНАЯ РАБОЧАЯ ОБЛАСТЬ</div>
+  <h1>Вход</h1>
+  <p>После входа вы сможете сохранять команды и создавать персональные планы действий.</p>
+  <%= form_with url: session_path, class: "auth-form" do |form| %>
+    <div><%= form.label :email_address, "Email" %><%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", value: params[:email_address] %></div>
+    <div><%= form.label :password, "Пароль" %><%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72 %></div>
+    <%= form.submit "Войти", class: "button button-primary" %>
+  <% end %>
+  <div class="auth-links">Нет учётной записи? <%= link_to "Зарегистрироваться", new_registration_path %></div>
+</section>

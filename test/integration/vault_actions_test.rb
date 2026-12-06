@@ -1,7 +1,11 @@
 require "test_helper"
 
 class VaultActionsTest < ActionDispatch::IntegrationTest
-  setup { create_test_catalog }
+  setup do
+    create_test_catalog
+    @user = create_test_user
+    sign_in_as @user
+  end
 
   test "save is idempotent and unsave removes only this session record" do
     assert_difference "SavedCommand.count", 1 do
@@ -20,7 +24,7 @@ class VaultActionsTest < ActionDispatch::IntegrationTest
   test "analyst builds edits reorders and exports a workflow" do
     post add_to_workflow_command_url(@nmap_command)
     post add_to_workflow_command_url(@ffuf_command)
-    workflow = Workflow.find_by!(session_token: session[:vault_token])
+    workflow = Workflow.find_by!(user: @user)
     first, second = workflow.steps.to_a
 
     patch workflow_step_url(first), params: { workflow_step: { custom_command: "nmap -sV 192.0.2.10", notes: "Лабораторная цель" } }
@@ -40,7 +44,7 @@ class VaultActionsTest < ActionDispatch::IntegrationTest
   end
 
   test "workflow steps from another session are inaccessible" do
-    other = Workflow.create!(session_token: "another-session", title: "Other")
+    other = Workflow.create!(user: create_test_user(email: "other@example.com"), title: "Other")
     step = other.add_command(@nmap_command)
     patch workflow_step_url(step), params: { workflow_step: { custom_command: "changed" } }
     assert_response :not_found

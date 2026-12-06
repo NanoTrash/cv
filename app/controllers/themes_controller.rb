@@ -1,4 +1,6 @@
 class ThemesController < ApplicationController
+  allow_unauthenticated_access
+
   def show
     @theme = Theme.find_by!(slug: params[:id])
     @commands = @theme.commands.includes(:tool).ordered

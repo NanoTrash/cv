@@ -1,4 +1,6 @@
 class DashboardController < ApplicationController
+  allow_unauthenticated_access
+
   def show
     @tools = Tool.ordered
     @themes = Theme.ordered.includes(:commands)

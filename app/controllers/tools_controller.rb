@@ -1,4 +1,6 @@
 class ToolsController < ApplicationController
+  allow_unauthenticated_access
+
   def index
     @categories = Tool.distinct.order(:category).pluck(:category)
     @tools = Tool.ordered.includes(:commands)

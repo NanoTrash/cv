@@ -1,5 +1,5 @@
 class SavedCommandsController < ApplicationController
   def index
-    @saved_commands = SavedCommand.where(session_token: vault_token).recent.includes(command: [ :tool, :theme ])
+    @saved_commands = current_user.saved_commands.recent.includes(command: [ :tool, :theme ])
   end
 end
