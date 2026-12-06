@@ -49,6 +49,7 @@ h3 { margin-bottom: 10px; font-size: 18px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); white-space: nowrap; }
 .brand:hover { color: var(--text); }
 .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--text); border-radius: 8px; font-size: 12px; font-weight: 750; letter-spacing: .04em; }
+.brand-logo { display: block; width: 25px; height: 25px; }
 .brand strong, .brand small { display: block; }
 .brand strong { font-size: 15px; letter-spacing: -.01em; }
 .brand small { margin-top: -1px; color: var(--muted); font-size: 11px; font-weight: 400; }

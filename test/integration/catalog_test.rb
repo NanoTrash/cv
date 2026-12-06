@@ -8,6 +8,8 @@ class CatalogTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", /Нужная команда/
     assert_select "a[href='https://nmap.org/book/man.html']"
+    assert_select ".brand-logo"
+    assert_select "link[rel='icon'][href*='apt0-logo']"
   end
 
   test "search filters results by all terms" do

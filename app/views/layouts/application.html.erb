@@ -9,7 +9,8 @@
     <meta name="application-name" content="Commands Vault">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= favicon_link_tag "apt0-logo.svg", type: "image/svg+xml" %>
+    <%= favicon_link_tag "apt0-logo.png", rel: "apple-touch-icon", type: "image/png" %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
@@ -18,7 +19,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <%= link_to root_path, class: "brand" do %>
-          <span class="brand-mark">CV</span>
+          <span class="brand-mark"><%= image_tag "apt0-logo.svg", alt: "", class: "brand-logo" %></span>
           <span><strong>Commands Vault</strong><small>рабочая база команд</small></span>
         <% end %>
         <nav class="main-nav" aria-label="Основная навигация">
