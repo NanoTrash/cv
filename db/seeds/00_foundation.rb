@@ -17,6 +17,23 @@ themes.each_with_index do |(slug, name, description), position|
   end
 end
 
+def add_commands(tool_slug, entries)
+  tool = Tool.find_by!(slug: tool_slug)
+  entries.each do |entry|
+    command = tool.commands.find_or_initialize_by(title: entry.fetch(:title))
+    command.position = tool.commands.maximum(:position).to_i + 1 if command.new_record?
+    command.assign_attributes(
+      theme: Theme.find_by!(slug: entry.fetch(:theme)),
+      body: entry.fetch(:body), description: entry.fetch(:description),
+      context: entry[:context], source_url: entry.fetch(:source, tool.documentation_url),
+      privilege: entry.fetch(:privilege, "user"), risk_level: entry.fetch(:risk, "active"),
+      complexity: entry.fetch(:complexity, "basic")
+    )
+    command.position = entry[:position] if entry[:position].present?
+    command.save!
+  end
+end
+
 def seed_tool(data)
   tool = Tool.find_or_initialize_by(slug: data.fetch(:slug))
   tool.assign_attributes(
@@ -25,15 +42,5 @@ def seed_tool(data)
     position: data.fetch(:position)
   )
   tool.save!
-  data.fetch(:commands).each_with_index do |entry, index|
-    command = tool.commands.find_or_initialize_by(title: entry.fetch(:title))
-    command.assign_attributes(
-      theme: Theme.find_by!(slug: entry.fetch(:theme)),
-      body: entry.fetch(:body), description: entry.fetch(:description),
-      context: entry[:context], source_url: entry.fetch(:source, data.fetch(:documentation_url)),
-      privilege: entry.fetch(:privilege, "user"), risk_level: entry.fetch(:risk, "active"),
-      position: index
-    )
-    command.save!
-  end
+  add_commands(tool.slug, data.fetch(:commands))
 end

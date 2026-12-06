@@ -17,6 +17,10 @@
     <%= form.select :theme, options_for_select([["Все темы", ""]] + @themes.map { |theme| [theme.name, theme.id] }, params[:theme]), {}, { data: { action: "change->search#submit" } } %>
   </div>
   <div>
+    <%= form.label :complexity, "Сложность" %>
+    <%= form.select :complexity, options_for_select([["Любая сложность", ""], ["Базовая", "basic"], ["Сложные + экспертные", "complex"], ["Сложная", "advanced"], ["Экспертная", "expert"]], params[:complexity]), {}, { data: { action: "change->search#submit" } } %>
+  </div>
+  <div>
     <%= form.label :category, "Категория" %>
     <%= form.select :category, options_for_select([["Все категории", ""]] + @categories, params[:category]), {}, { data: { action: "change->search#submit" } } %>
   </div>

@@ -29,6 +29,13 @@
   </div>
 </section>
 
+<% if @advanced_commands.any? %>
+<section class="section">
+  <div class="section-heading"><div><div class="eyebrow">ДЛЯ ГЛУБОКОГО АНАЛИЗА</div><h2>Сложные конструкции</h2></div><%= link_to "Все сложные команды", commands_path(complexity: "complex"), class: "text-link" %></div>
+  <div class="command-grid"><%= render partial: "commands/command_card", collection: @advanced_commands, as: :command %></div>
+</section>
+<% end %>
+
 <section class="section">
   <div class="section-heading">
     <div><div class="eyebrow">БИБЛИОТЕКА</div><h2>Инструменты</h2></div>

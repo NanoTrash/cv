@@ -18,6 +18,9 @@ class CommandsController < ApplicationController
     scope = scope.where(tools: { slug: params[:tool] }) if params[:tool].present?
     scope = scope.where(theme_id: params[:theme]) if params[:theme].present?
     scope = scope.where(tools: { category: params[:category] }) if params[:category].present?
+    if params[:complexity].present?
+      scope = params[:complexity] == "complex" ? scope.where.not(complexity: "basic") : scope.where(complexity: params[:complexity])
+    end
 
     @commands_count = scope.count
     @commands = scope.ordered.limit(100)

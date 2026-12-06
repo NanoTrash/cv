@@ -12,7 +12,7 @@
 <div class="command-layout">
   <div class="command-main">
     <section class="builder" data-controller="command-builder clipboard" data-command-builder-template-value="<%= @command.body %>">
-      <div class="builder-heading"><div><div class="eyebrow">КОНСТРУКТОР</div><h2>Подготовить команду</h2></div><span class="badge <%= risk_class(@command.risk_level) %>"><%= risk_label(@command.risk_level) %></span></div>
+      <div class="builder-heading"><div><div class="eyebrow">КОНСТРУКТОР</div><h2>Подготовить команду</h2></div><div class="card-topline"><span class="badge <%= complexity_class(@command.complexity) %>"><%= complexity_label(@command.complexity) %></span><span class="badge <%= risk_class(@command.risk_level) %>"><%= risk_label(@command.risk_level) %></span></div></div>
       <% if @command.variables.any? %>
         <div class="builder-fields">
           <% @command.variables.each do |variable| %>

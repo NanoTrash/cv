@@ -125,7 +125,7 @@ form.button_to { display: inline-flex; margin: 0; }
 .chip { padding: 7px 12px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--muted); font-size: 12px; }
 .chip:hover, .chip.active { border-color: var(--border-strong); background: var(--surface-soft); color: var(--text); }
 
-.filter-panel { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.filter-panel { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 12px; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .filter-panel label, .workflow-title-form label, .step-editor label { display: block; margin-bottom: 6px; color: #4d5868; font-size: 12px; font-weight: 650; }
 .filter-search { grid-column: span 2; }
 input, select, textarea { width: 100%; border: 1px solid var(--border-strong); border-radius: 7px; background: var(--surface); color: var(--text); outline: none; }

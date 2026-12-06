@@ -30,6 +30,16 @@ class CatalogTest < ActionDispatch::IntegrationTest
     assert_select "[data-variable-name='target']"
   end
 
+  test "filters advanced and expert constructions together" do
+    @nmap_command.update!(complexity: "expert")
+    @ffuf_command.update!(complexity: "advanced")
+    get commands_url(complexity: "complex")
+    assert_response :success
+    assert_select ".command-card", 2
+    assert_select ".badge", text: "Экспертная"
+    assert_select ".badge", text: "Сложная"
+  end
+
   test "tool page displays workflow relation" do
     get tool_url(@nmap)
     assert_response :success

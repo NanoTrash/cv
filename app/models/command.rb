@@ -11,6 +11,7 @@ class Command < ApplicationRecord
   validates :source_url, format: { with: /\Ahttps:\/\/\S+\z/, message: "должна быть HTTPS-ссылкой" }
   validates :privilege, inclusion: { in: %w[user root] }
   validates :risk_level, inclusion: { in: %w[passive active intrusive] }
+  validates :complexity, inclusion: { in: %w[basic advanced expert] }
 
   def variables
     body.scan(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/).flatten.uniq

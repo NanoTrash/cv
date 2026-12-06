@@ -5,5 +5,6 @@ class DashboardController < ApplicationController
     @recent_commands = Command.includes(:tool, :theme).order(created_at: :desc).limit(6)
     @commands_count = Command.count
     @relations_count = ToolRelation.count
+    @advanced_commands = Command.where.not(complexity: "basic").includes(:tool, :theme).ordered.limit(6)
   end
 end
