@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   resource :session
   resource :registration, only: [ :new, :create ]
+  post "/rails/active_storage/direct_uploads", to: "direct_uploads#create"
   get "up" => "rails/health#show", as: :rails_health_check
 
   root "dashboard#show"

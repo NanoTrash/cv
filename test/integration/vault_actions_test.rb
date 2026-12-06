@@ -43,6 +43,17 @@ class VaultActionsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "export escapes HTML and cannot be escaped with backtick fences" do
+    workflow = Workflow.create!(user: @user, title: "Audit <script>alert(1)</script>")
+    step = workflow.add_command(@nmap_command)
+    step.update!(custom_command: "```\n<script>alert(2)</script>", notes: "<img src=x onerror=alert(3)>")
+    get export_workflow_url
+    assert_response :success
+    assert_includes response.body, "Audit &lt;script&gt;alert(1)&lt;/script&gt;"
+    assert_includes response.body, "````\n```\n<script>alert(2)</script>\n````"
+    assert_includes response.body, "&lt;img src=x onerror=alert(3)&gt;"
+  end
+
   test "workflow steps from another session are inaccessible" do
     other = Workflow.create!(user: create_test_user(email: "other@example.com"), title: "Other")
     step = other.add_command(@nmap_command)

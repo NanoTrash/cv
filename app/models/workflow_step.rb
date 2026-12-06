@@ -3,6 +3,7 @@ class WorkflowStep < ApplicationRecord
   belongs_to :command
 
   validates :custom_command, :position, presence: true
+  validates :custom_command, :notes, length: { maximum: 20_000 }
 
   def move(direction)
     candidates = workflow.steps.where.not(id: id)

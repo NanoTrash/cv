@@ -22,6 +22,22 @@ class PublicAccessTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "CSP is enforced and every script receives a fresh valid nonce" do
+    get root_url
+    policy = response.headers["Content-Security-Policy"]
+    assert_includes policy, "default-src 'self'"
+    assert_includes policy, "object-src 'none'"
+    assert_includes policy, "frame-ancestors 'self'"
+    nonces = Nokogiri::HTML(response.body).css("script").map { |node| node["nonce"] }
+    assert nonces.present?
+    assert nonces.all?(&:present?)
+    assert nonces.uniq.one?
+    assert_includes policy, "'nonce-#{nonces.first}'"
+    get root_url
+    new_nonce = Nokogiri::HTML(response.body).css("script").map { |node| node["nonce"] }.uniq.first
+    assert_not_equal nonces.first, new_nonce
+  end
+
   test "anonymous users cannot save commands" do
     assert_no_difference "SavedCommand.count" do
       post save_command_url(@nmap_command)

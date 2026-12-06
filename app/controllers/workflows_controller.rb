@@ -19,18 +19,19 @@ class WorkflowsController < ApplicationController
   end
 
   def export
-    lines = [ "# #{current_workflow.title}", "", "Сформировано: #{Time.current.iso8601}", "" ]
+    lines = [ "# #{markdown_text(current_workflow.title)}", "", "Сформировано: #{Time.current.iso8601}", "" ]
     current_workflow.steps.includes(command: :tool).each do |step|
+      fence = markdown_fence(step.custom_command)
       lines.concat [
         "## #{step.position}. #{step.command.title}",
         "Инструмент: #{step.command.tool.name}",
         "Источник: #{step.command.source_url}",
         "",
-        "```sh",
+        fence,
         step.custom_command,
-        "```",
+        fence,
         "",
-        step.notes.present? ? "Примечание: #{step.notes}" : nil,
+        step.notes.present? ? "Примечание: #{markdown_text(step.notes)}" : nil,
         ""
       ].compact
     end
@@ -41,5 +42,14 @@ class WorkflowsController < ApplicationController
 
   def workflow_params
     params.require(:workflow).permit(:title)
+  end
+
+  def markdown_text(value)
+    ERB::Util.html_escape(value.to_s.gsub(/\s+/, " ").strip)
+  end
+
+  def markdown_fence(value)
+    longest_run = value.to_s.scan(/`+/).map(&:length).max.to_i
+    "`" * [ 3, longest_run + 1 ].max
   end
 end

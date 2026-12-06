@@ -3,7 +3,7 @@ class Workflow < ApplicationRecord
   has_many :steps, -> { order(:position) }, class_name: "WorkflowStep", dependent: :destroy
 
   validates :user, presence: true
-  validates :title, presence: true
+  validates :title, presence: true, length: { maximum: 120 }
   validates :user_id, uniqueness: true
 
   def add_command(command)
