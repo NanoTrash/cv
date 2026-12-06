@@ -43,6 +43,13 @@ class VaultActionsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "workflow prioritizes a directly linked next command" do
+    post add_to_workflow_command_url(@nmap_command)
+    assert_response :redirect
+    get workflow_url
+    assert_select ".command-card h3", /Поиск каталогов/
+  end
+
   test "export escapes HTML and cannot be escaped with backtick fences" do
     workflow = Workflow.create!(user: @user, title: "Audit <script>alert(1)</script>")
     step = workflow.add_command(@nmap_command)

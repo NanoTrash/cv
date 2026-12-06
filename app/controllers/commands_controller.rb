@@ -29,6 +29,9 @@ class CommandsController < ApplicationController
 
   def show
     @other_commands = @command.tool.commands.where.not(id: @command.id).limit(6)
+    outgoing = @command.outgoing_command_relations.includes(to_command: [ :tool, :theme ]).map(&:to_command)
+    incoming = @command.incoming_command_relations.includes(from_command: [ :tool, :theme ]).map(&:from_command)
+    @related_commands = (outgoing + incoming).uniq
     @outgoing_relations = @command.tool.outgoing_relations.includes(:to_tool)
     @incoming_relations = @command.tool.incoming_relations.includes(:from_tool)
   end

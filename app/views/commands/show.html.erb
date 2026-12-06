@@ -57,6 +57,10 @@
   </aside>
 </div>
 
+<% if @related_commands.any? %>
+  <section class="section"><div class="section-heading"><div><div class="eyebrow">ЛОКАЛЬНАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ</div><h2>Связанные команды</h2></div></div><div class="command-grid"><%= render partial: "commands/command_card", collection: @related_commands, as: :command %></div></section>
+<% end %>
+
 <% if @other_commands.any? %>
   <section class="section"><div class="section-heading"><h2>Другие команды <%= @command.tool.name %></h2></div><div class="command-grid"><%= render partial: "commands/command_card", collection: @other_commands, as: :command %></div></section>
 <% end %>

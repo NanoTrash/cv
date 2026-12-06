@@ -8,7 +8,8 @@ themes = [
   [ "privileges", "Анализ привилегий", "Проверка прав, членства в группах и конфигураций повышения привилегий." ],
   [ "systems", "Системное администрирование", "Повседневная диагностика Linux, Windows, служб, файлов и журналов." ],
   [ "containers", "Контейнеры", "Запуск, диагностика, сопровождение и очистка Docker-окружения." ],
-  [ "reporting", "Сбор результатов", "Сохранение вывода, нормализация данных и подготовка материалов отчёта." ]
+  [ "reporting", "Сбор результатов", "Сохранение вывода, нормализация данных и подготовка материалов отчёта." ],
+  [ "development", "Разработка и поставка", "Git, контроль изменений, совместная разработка и подготовка релизов." ]
 ]
 themes.each_with_index do |(slug, name, description), position|
   Theme.find_or_initialize_by(slug: slug).tap do |theme|
@@ -43,4 +44,12 @@ def seed_tool(data)
   )
   tool.save!
   add_commands(tool.slug, data.fetch(:commands))
+end
+
+def link_commands(from_tool_slug, from_title, to_tool_slug, to_title, description, relation_type = "next")
+  from_command = Tool.find_by!(slug: from_tool_slug).commands.find_by!(title: from_title)
+  to_command = Tool.find_by!(slug: to_tool_slug).commands.find_by!(title: to_title)
+  relation = CommandRelation.find_or_initialize_by(from_command: from_command, to_command: to_command, relation_type: relation_type)
+  relation.description = description
+  relation.save!
 end

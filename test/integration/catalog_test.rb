@@ -40,6 +40,13 @@ class CatalogTest < ActionDispatch::IntegrationTest
     assert_select ".badge", text: "Сложная"
   end
 
+  test "command page displays directly related commands" do
+    get command_url(@nmap_command)
+    assert_response :success
+    assert_select "h2", text: "Связанные команды"
+    assert_select "a[href='#{command_path(@ffuf_command)}']", minimum: 1
+  end
+
   test "tool page displays workflow relation" do
     get tool_url(@nmap)
     assert_response :success

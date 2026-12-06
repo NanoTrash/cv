@@ -3,6 +3,8 @@ class Command < ApplicationRecord
   belongs_to :theme
   has_many :saved_commands, dependent: :destroy
   has_many :workflow_steps, dependent: :destroy
+  has_many :outgoing_command_relations, class_name: "CommandRelation", foreign_key: :from_command_id, dependent: :destroy
+  has_many :incoming_command_relations, class_name: "CommandRelation", foreign_key: :to_command_id, dependent: :destroy
 
   scope :ordered, -> { order(:position, :title) }
 

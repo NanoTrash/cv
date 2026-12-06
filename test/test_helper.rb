@@ -26,6 +26,7 @@ module ActiveSupport
       @ffuf_command = Command.create!(tool: @ffuf, theme: web, title: "Поиск каталогов", body: "ffuf -w {{wordlist}} -u {{url}}/FUZZ", description: "Поиск веб-содержимого", source_url: "https://github.com/ffuf/ffuf", privilege: "user", risk_level: "active", position: 1)
       @bash_command = Command.create!(tool: @bash, theme: systems, title: "Безопасный режим", body: "set -euo pipefail", description: "Надёжный shell-скрипт", source_url: "https://www.gnu.org/software/bash/manual/bash.html#The-Set-Builtin", privilege: "user", risk_level: "passive", position: 1)
       ToolRelation.create!(from_tool: @nmap, to_tool: @ffuf, relation_type: "next", description: "Проверить обнаруженный HTTP-сервис")
+      CommandRelation.create!(from_command: @nmap_command, to_command: @ffuf_command, relation_type: "next", description: "Проверить HTTP после Nmap")
     end
   end
 end

@@ -1,12 +1,15 @@
 class WorkflowsController < ApplicationController
   def show
     @steps = current_workflow.steps.includes(command: [ :tool, :theme ])
-    last_tool_id = @steps.last&.command&.tool_id
-    related_tool_ids = ToolRelation.where(from_tool_id: last_tool_id).pluck(:to_tool_id)
-    @recommended_commands = Command.where(tool_id: related_tool_ids)
-      .where.not(id: @steps.map(&:command_id)).includes(:tool, :theme).ordered.limit(4)
+    last_command = @steps.last&.command
+    existing_ids = @steps.map(&:command_id)
+    related_command_ids = CommandRelation.where(from_command_id: last_command&.id).pluck(:to_command_id)
+    related_tool_ids = ToolRelation.where(from_tool_id: last_command&.tool_id).pluck(:to_tool_id)
+    command_recommendations = Command.where(id: related_command_ids).where.not(id: existing_ids).includes(:tool, :theme).ordered.to_a
+    tool_recommendations = Command.where(tool_id: related_tool_ids).where.not(id: existing_ids).includes(:tool, :theme).ordered.to_a
+    @recommended_commands = (command_recommendations + tool_recommendations).uniq.first(4)
     if @recommended_commands.empty?
-      @recommended_commands = Command.where.not(id: @steps.map(&:command_id)).includes(:tool, :theme).ordered.limit(4)
+      @recommended_commands = Command.where.not(id: existing_ids).includes(:tool, :theme).ordered.limit(4)
     end
   end
 
