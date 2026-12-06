@@ -36,7 +36,7 @@ seed_tool(
 
 seed_tool(
   slug: "ldapsearch", name: "ldapsearch", category: "Active Directory", position: 27,
-  documentation_url: "https://man.openldap.org/ldapsearch/",
+  documentation_url: "https://www.openldap.org/software/man.cgi?query=ldapsearch&manpath=OpenLDAP+2.7-Release",
   description: "Официальный LDAP-клиент OpenLDAP для точечных запросов к каталогу.",
   commands: [
     { title: "Контексты именования RootDSE", body: "ldapsearch -x -H ldap://{{dc_ip}} -b '' -s base namingContexts", description: "Определить базовые DN через анонимный запрос RootDSE.", theme: "ad" },

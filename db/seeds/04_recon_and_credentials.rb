@@ -33,11 +33,11 @@ seed_tool(
 
 seed_tool(
   slug: "rustscan", name: "RustScan", category: "Разведка", position: 19,
-  documentation_url: "https://rustscan.github.io/RustScan/",
+  documentation_url: "https://github.com/RustScan/RustScan",
   description: "Быстрое обнаружение открытых портов с передачей результатов в Nmap.",
   commands: [
     { title: "Быстрое сканирование хоста", body: "rustscan -a {{target}} --ulimit 5000", description: "Найти открытые порты с увеличенным лимитом одновременно открытых файлов.", theme: "recon" },
-    { title: "RustScan с версиями Nmap", body: "rustscan -a {{target}} -p {{ports}} -- -sV", description: "Передать выбранные порты в Nmap для определения версий служб.", theme: "recon", source: "https://rustscan.github.io/RustScan/docs/usage" },
+    { title: "RustScan с версиями Nmap", body: "rustscan -a {{target}} -p {{ports}} -- -sV", description: "Передать выбранные порты в Nmap для определения версий служб.", theme: "recon", source: "https://github.com/RustScan/RustScan#usage" },
     { title: "Полный диапазон и сохранение", body: "rustscan -a {{target}} -r 1-65535 -- -sV -oA {{output}}", description: "Проверить весь TCP-диапазон и сохранить результаты Nmap.", theme: "recon" }
   ]
 )

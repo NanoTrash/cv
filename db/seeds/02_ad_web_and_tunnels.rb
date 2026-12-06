@@ -69,7 +69,7 @@ seed_tool(
   documentation_url: "https://epi052.github.io/feroxbuster-docs/",
   description: "Рекурсивный поиск веб-содержимого с фильтрацией, извлечением ссылок и сохранением результатов.",
   commands: [
-    { title: "Базовый поиск содержимого", body: "feroxbuster -u {{url}} -w {{wordlist}} -o {{output}}", description: "Выполнить рекурсивный поиск ресурсов и сохранить результат.", theme: "web", source: "https://epi052.github.io/feroxbuster-docs/docs/intro" },
+    { title: "Базовый поиск содержимого", body: "feroxbuster -u {{url}} -w {{wordlist}} -o {{output}}", description: "Выполнить рекурсивный поиск ресурсов и сохранить результат.", theme: "web", source: "https://epi052.github.io/feroxbuster-docs/" },
     { title: "Расширения и фильтр статусов", body: "feroxbuster -u {{url}} -w {{wordlist}} -x php,txt,bak -S 404", description: "Добавить расширения к элементам словаря и скрыть ответы 404.", theme: "web" },
     { title: "Ограничение глубины и потоков", body: "feroxbuster -u {{url}} -w {{wordlist}} -d 2 -t 50", description: "Ограничить глубину рекурсии и количество параллельных запросов.", theme: "web" },
     { title: "JSON-результат", body: "feroxbuster -u {{url}} -w {{wordlist}} --json -o {{output}}", description: "Сохранить машинно-читаемые записи для последующей обработки.", theme: "reporting" },
