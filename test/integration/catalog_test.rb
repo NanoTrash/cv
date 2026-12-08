@@ -6,7 +6,8 @@ class CatalogTest < ActionDispatch::IntegrationTest
   test "dashboard and official sources are visible" do
     get root_url
     assert_response :success
-    assert_select "h1", /Нужная команда/
+    assert_select ".hero h1", count: 0
+    assert_select ".hero p", text: "Команды из официальной документации, тематические подборки и последовательности действий."
     assert_select "a[href='https://nmap.org/book/man.html']"
     assert_select ".brand-logo"
     assert_select "a[href='#{theme_path("everyday")}']"
@@ -25,6 +26,15 @@ class CatalogTest < ActionDispatch::IntegrationTest
     get commands_url(q: "%' OR 1=1 --")
     assert_response :success
     assert_select ".command-card", 0
+  end
+
+  test "search results open commands outside results frame" do
+    get commands_url(q: "nmap")
+    assert_response :success
+    assert_select "form[data-turbo-frame='commands-results']"
+    assert_select "turbo-frame#commands-results[target='_top']" do
+      assert_select "a[href='#{command_path(@nmap_command)}']", minimum: 2
+    end
   end
 
   test "command page contains interactive builder" do

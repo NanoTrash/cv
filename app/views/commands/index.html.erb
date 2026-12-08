@@ -30,7 +30,7 @@
   </div>
 <% end %>
 
-<%= turbo_frame_tag "commands-results" do %>
+<%= turbo_frame_tag "commands-results", target: "_top" do %>
   <div class="results-meta"><strong><%= @commands_count %></strong> результатов<% if @commands_count == 100 %> · показаны первые 100<% end %></div>
   <% if @commands.any? %>
     <div class="command-grid"><%= render partial: "commands/command_card", collection: @commands, as: :command %></div>

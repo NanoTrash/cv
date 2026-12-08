@@ -1,8 +1,7 @@
 <% content_for :title, "Commands Vault — рабочая база команд" %>
 <section class="hero">
   <div class="eyebrow">ЕДИНАЯ БАЗА ЗНАНИЙ</div>
-  <h1>Нужная команда.<br>Правильный следующий шаг.</h1>
-  <p>Команды из официальной документации, тематические подборки и последовательности действий — в одном спокойном интерфейсе.</p>
+  <p>Команды из официальной документации, тематические подборки и последовательности действий.</p>
   <%= form_with url: commands_path, method: :get, class: "hero-search" do |form| %>
     <%= form.search_field :q, placeholder: "Инструмент, задача или синтаксис", aria: { label: "Поиск по командам" } %>
     <%= form.submit "Найти", class: "button button-primary" %>
